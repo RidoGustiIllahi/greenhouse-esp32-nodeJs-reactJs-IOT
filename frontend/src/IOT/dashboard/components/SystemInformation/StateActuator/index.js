@@ -117,7 +117,7 @@ ActuatorStateCard.defaultProps = {
 ActuatorStateCard.propTypes = {
   icon: PropTypes.node.isRequired,
   title: PropTypes.string.isRequired,
-  state: PropTypes.oneOf(["ON", "OFF"]).isRequired,
+  state: PropTypes.oneOf(["ON", "OFF", "--"]).isRequired,
   since: PropTypes.string,
   threshold: PropTypes.string,
   color: PropTypes.oneOf(["primary", "secondary", "info", "success", "warning", "error", "dark"]),

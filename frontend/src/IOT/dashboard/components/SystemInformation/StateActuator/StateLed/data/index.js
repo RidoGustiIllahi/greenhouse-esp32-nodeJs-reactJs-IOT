@@ -34,12 +34,13 @@ export default function stateLed() {
   useEffect(() => {
     fetchData();
 
-    const interval = setInterval(fetchData, 5000);
+    const interval = setInterval(fetchData, 1000);
     return () => clearInterval(interval);
   }, []);
 
   return {
     state,
+    setState,
     since,
     threshold,
   };

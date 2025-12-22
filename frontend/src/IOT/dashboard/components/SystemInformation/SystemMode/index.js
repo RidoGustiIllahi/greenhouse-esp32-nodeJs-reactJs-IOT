@@ -8,7 +8,7 @@ import MDTypography from "components/MDTypography";
 
 function SystemModeCard({ color, icon, mode, since }) {
   // Logika warna dinamis berdasarkan mode jika ingin otomatis
-  const statusColor = mode === "Auto" ? "success" : "warning";
+  const statusColor = mode === "auto" ? "success" : "warning";
 
   return (
     <Card
@@ -74,7 +74,7 @@ function SystemModeCard({ color, icon, mode, since }) {
 // Default props
 SystemModeCard.defaultProps = {
   color: "info",
-  mode: "Auto",
+  mode: "auto",
   since: "",
 };
 
@@ -82,7 +82,7 @@ SystemModeCard.defaultProps = {
 SystemModeCard.propTypes = {
   color: PropTypes.oneOf(["primary", "secondary", "info", "success", "warning", "error", "dark"]),
   icon: PropTypes.node.isRequired,
-  mode: PropTypes.oneOf(["Auto", "Manual"]).isRequired,
+  mode: PropTypes.oneOf(["auto", "manual"]).isRequired,
   since: PropTypes.string,
 };
 

@@ -3,13 +3,13 @@ import axios from "axios";
 import { timeAgo } from "IOT/utils/timeAgo";
 
 export default function dataSystemMode() {
-  const [mode, setMode] = useState("Auto");
+  const [mode, setMode] = useState("auto");
   const [since, setSince] = useState("");
   const [color, setColor] = useState("success");
   const [icon, setIcon] = useState("autorenew");
 
   const applyModeConfig = (mode) => {
-    if (mode === "Manual") {
+    if (mode === "manual") {
       setColor("warning");
       setIcon("handyman");
     } else {
@@ -25,7 +25,7 @@ export default function dataSystemMode() {
       if (res.data?.length > 0) {
         const system = res.data[0];
 
-        const systemMode = system.state?.toLowerCase() === "manual" ? "Manual" : "Auto";
+        const systemMode = system.state?.toLowerCase() === "manual" ? "manual" : "auto";
 
         setMode(systemMode);
         setSince(`${systemMode} from ${timeAgo(system.createdAt)}`);
@@ -44,6 +44,7 @@ export default function dataSystemMode() {
 
   return {
     mode,
+    setMode,
     since,
     color,
     icon,

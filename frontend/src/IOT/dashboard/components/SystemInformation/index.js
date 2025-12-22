@@ -3,16 +3,12 @@ import Card from "@mui/material/Card";
 import MDBox from "components/MDBox";
 import MDTypography from "components/MDTypography";
 
-import SystemModeCard from "IOT/dashboard/components/SystemInformation/SystemMode";
 import StateServo from "IOT/dashboard/components/SystemInformation/StateActuator/StateServo";
 import StateLed from "IOT/dashboard/components/SystemInformation/StateActuator/StateLed";
 import StatePump from "IOT/dashboard/components/SystemInformation/StateActuator/StatePump";
-
-import stateMode from "IOT/dashboard/components/SystemInformation/SystemMode/data";
+import StateSystem from "IOT/dashboard/components/SystemInformation/SystemMode/Mode";
 
 function SystemInformation() {
-  const { mode, since, color, icon } = stateMode();
-
   return (
     <Card sx={{ height: "100%" }}>
       <MDBox pt={3} px={3}>
@@ -26,7 +22,7 @@ function SystemInformation() {
         </MDBox>
       </MDBox>
       <MDBox p={2}>
-        <SystemModeCard icon={icon} color={color} mode={mode} since={since} />
+        <StateSystem />
       </MDBox>
       <MDBox p={2}>
         <StateServo />

@@ -1,0 +1,51 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { timeAgo } from "IOT/utils/timeAgo";
+
+export default function dataSystemMode() {
+  const [mode, setMode] = useState("Auto");
+  const [since, setSince] = useState("");
+  const [color, setColor] = useState("success");
+  const [icon, setIcon] = useState("autorenew");
+
+  const applyModeConfig = (mode) => {
+    if (mode === "Manual") {
+      setColor("warning");
+      setIcon("handyman");
+    } else {
+      setColor("success");
+      setIcon("autorenew");
+    }
+  };
+
+  const fetchData = async () => {
+    try {
+      const res = await axios.get("http://localhost:3001/system-type/latest");
+
+      if (res.data?.length > 0) {
+        const system = res.data[0];
+
+        const systemMode = system.state?.toLowerCase() === "manual" ? "Manual" : "Auto";
+
+        setMode(systemMode);
+        setSince(`${systemMode} from ${timeAgo(system.createdAt)}`);
+        applyModeConfig(systemMode);
+      }
+    } catch (error) {
+      console.error("Error fetching system mode:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(fetchData, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return {
+    mode,
+    since,
+    color,
+    icon,
+  };
+}

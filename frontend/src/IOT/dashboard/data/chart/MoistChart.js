@@ -55,7 +55,7 @@ export default function moistChart() {
     const interval = setInterval(() => {
       fetchSoilData();
       fetchCurrentSoilData();
-    }, 3000);
+    }, 1000);
 
     return () => clearInterval(interval);
   }, []);

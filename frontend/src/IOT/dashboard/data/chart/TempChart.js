@@ -75,7 +75,7 @@ export default function tempChart() {
     const interval = setInterval(() => {
       fetchDhtData();
       fetchCurrentDhtData();
-    }, 3000);
+    }, 1000);
     return () => clearInterval(interval);
   }, []);
   return { temperature, humidity, currentTemp, currentHumi, lastUpdate, loading };

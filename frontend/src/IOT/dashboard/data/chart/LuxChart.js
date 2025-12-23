@@ -56,7 +56,7 @@ export default function luxChart() {
     const interval = setInterval(() => {
       fetchLdrData();
       fetchCurrentLdrData();
-    }, 3000);
+    }, 1000);
     return () => clearInterval(interval);
   }, []);
   return { lux, currentLux, lastUpdate, loading };

@@ -34,25 +34,20 @@ function StateSystem() {
     return (
       <MDBox display="flex" flexDirection="column" gap={2}>
         <SystemModeCard icon={icon} color={color} mode={mode} since={since} />
-        <MDBox display="flex" justifyContent="center" alignItems="center">
+        <MDBox display="flex" justifyContent="center">
           <MDButton
-            variant="contained"
-            color={mode === "auto" ? "warning" : "info"}
+            variant={mode === "auto" ? "outlined" : "gradient"}
+            color={mode === "auto" ? "error" : "info"}
             onClick={handleToggleMode}
-            circular
-            sx={{
-              px: 4,
-              boxShadow: 3,
-              textTransform: "none",
-              fontWeight: "bold",
-            }}
+            fullWidth
+            sx={{ height: 45, borderRadius: 2 }}
             startIcon={
               <Icon sx={{ fontWeight: "bold" }}>
                 {mode === "auto" ? "settings_suggest" : "sync"}
               </Icon>
             }
           >
-            {mode === "auto" ? "Switch to Manual Mode" : "Return to Auto Mode"}
+            {mode === "auto" ? "Switch to Manual" : "Switch to Auto"}
           </MDButton>
         </MDBox>
       </MDBox>

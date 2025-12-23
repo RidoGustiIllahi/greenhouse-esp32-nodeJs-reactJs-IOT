@@ -5,7 +5,7 @@ import { timeAgo } from "IOT/utils/timeAgo";
 export default function stateLed() {
   const [state, setState] = useState("--");
   const [since, setSince] = useState("--");
-  const [threshold, setThreshold] = useState("--");
+  const [threshold, setThreshold] = useState("null");
 
   const fetchData = async () => {
     try {
@@ -24,7 +24,7 @@ export default function stateLed() {
       const thresholdRes = await axios.get("http://localhost:3001/threshold-lux/latest");
 
       if (thresholdRes.data?.length > 0) {
-        setThreshold(`${thresholdRes.data[0].value} lux`);
+        setThreshold(Number(thresholdRes.data[0].value));
       }
     } catch (error) {
       console.error("Error fetching LED data:", error);
@@ -43,5 +43,6 @@ export default function stateLed() {
     setState,
     since,
     threshold,
+    setThreshold,
   };
 }

@@ -5,7 +5,7 @@ import { timeAgo } from "IOT/utils/timeAgo";
 export default function statePump() {
   const [state, setState] = useState("--");
   const [since, setSince] = useState("--");
-  const [threshold, setThreshold] = useState("--");
+  const [threshold, setThreshold] = useState(null);
 
   const fetchData = async () => {
     try {
@@ -24,7 +24,7 @@ export default function statePump() {
       const thresholdRes = await axios.get("http://localhost:3001/threshold-moisture/latest");
 
       if (thresholdRes.data?.length > 0) {
-        setThreshold(`${thresholdRes.data[0].value}%`);
+        setThreshold(Number(thresholdRes.data[0].value));
       }
     } catch (error) {
       console.error("Error fetching pump data:", error);
@@ -33,7 +33,6 @@ export default function statePump() {
 
   useEffect(() => {
     fetchData();
-
     const interval = setInterval(fetchData, 1000);
     return () => clearInterval(interval);
   }, []);
@@ -43,5 +42,6 @@ export default function statePump() {
     setState,
     since,
     threshold,
+    setThreshold,
   };
 }

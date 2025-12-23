@@ -48,6 +48,19 @@ import SignUp from "layouts/authentication/sign-up";
 import IOTDashboard from "IOT/dashboard";
 import IOTSignIn from "IOT/authentication/sign-in";
 import IOTSignUp from "IOT/authentication/sign-up";
+
+import IOTTablesDht from "IOT/tables/SensorDht";
+import IOTTablesLdr from "IOT/tables/SensorLdr";
+import IOTTablesSoil from "IOT/tables/SensorSoil";
+import IOTTablesServo from "IOT/tables/StateServo";
+import IOTTablesPompa from "IOT/tables/StatePompa";
+import IOTTablesLed from "IOT/tables/StateLed";
+import IOTTablesSystem from "IOT/tables/SystemState";
+import IOTTablesLux from "IOT/tables/ThresholdLux";
+import IOTTablesTemp from "IOT/tables/ThresholdTemperature";
+import IOTTablesMoist from "IOT/tables/ThresholdMoisture";
+import IOTTablesUser from "IOT/tables/User";
+
 // @mui icons
 import Icon from "@mui/material/Icon";
 
@@ -62,11 +75,91 @@ const routes = [
   },
   {
     type: "collapse",
-    name: "IOT-Tables",
-    key: "iot-tables",
+    name: "IOT-Tables-Dht",
+    key: "iot-tables-dht",
     icon: <Icon fontSize="small">table_view</Icon>,
-    route: "/iot-tables",
-    component: <Tables />,
+    route: "/iot-tables-dht",
+    component: <IOTTablesDht />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Ldr",
+    key: "iot-tables-ldr",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-ldr",
+    component: <IOTTablesLdr />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Soil",
+    key: "iot-tables-soil",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-soil",
+    component: <IOTTablesSoil />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Servo",
+    key: "iot-tables-servo",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-servo",
+    component: <IOTTablesServo />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Led",
+    key: "iot-tables-led",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-led",
+    component: <IOTTablesLed />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Pompa",
+    key: "iot-tables-pompa",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-pompa",
+    component: <IOTTablesPompa />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-System",
+    key: "iot-tables-system",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-system",
+    component: <IOTTablesSystem />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Temperature",
+    key: "iot-tables-temperture",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-temperature",
+    component: <IOTTablesTemp />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Lux",
+    key: "iot-tables-lux",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-lux",
+    component: <IOTTablesLux />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-Moisture",
+    key: "iot-tables-moisture",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-moisture",
+    component: <IOTTablesMoist />,
+  },
+  {
+    type: "collapse",
+    name: "IOT-Tables-User",
+    key: "iot-tables-user",
+    icon: <Icon fontSize="small">table_view</Icon>,
+    route: "/iot-tables-user",
+    component: <IOTTablesUser />,
   },
   {
     type: "collapse",
@@ -77,76 +170,8 @@ const routes = [
     component: <IOTSignIn />,
   },
   {
-    type: "collapse",
-    name: "IOT-Sign Up",
-    key: "iot-sign-up",
-    icon: <Icon fontSize="small">assignment</Icon>,
     route: "/iot-authentication/sign-up",
     component: <IOTSignUp />,
-  },
-  {
-    type: "collapse",
-    name: "Dashboard",
-    key: "dashboard",
-    icon: <Icon fontSize="small">dashboard</Icon>,
-    route: "/dashboard",
-    component: <Dashboard />,
-  },
-  {
-    type: "collapse",
-    name: "Tables",
-    key: "tables",
-    icon: <Icon fontSize="small">table_view</Icon>,
-    route: "/tables",
-    component: <Tables />,
-  },
-  {
-    type: "collapse",
-    name: "Billing",
-    key: "billing",
-    icon: <Icon fontSize="small">receipt_long</Icon>,
-    route: "/billing",
-    component: <Billing />,
-  },
-  {
-    type: "collapse",
-    name: "RTL",
-    key: "rtl",
-    icon: <Icon fontSize="small">format_textdirection_r_to_l</Icon>,
-    route: "/rtl",
-    component: <RTL />,
-  },
-  {
-    type: "collapse",
-    name: "Notifications",
-    key: "notifications",
-    icon: <Icon fontSize="small">notifications</Icon>,
-    route: "/notifications",
-    component: <Notifications />,
-  },
-  {
-    type: "collapse",
-    name: "Profile",
-    key: "profile",
-    icon: <Icon fontSize="small">person</Icon>,
-    route: "/profile",
-    component: <Profile />,
-  },
-  {
-    type: "collapse",
-    name: "Sign In",
-    key: "sign-in",
-    icon: <Icon fontSize="small">login</Icon>,
-    route: "/authentication/sign-in",
-    component: <SignIn />,
-  },
-  {
-    type: "collapse",
-    name: "Sign Up",
-    key: "sign-up",
-    icon: <Icon fontSize="small">assignment</Icon>,
-    route: "/authentication/sign-up",
-    component: <SignUp />,
   },
 ];
 

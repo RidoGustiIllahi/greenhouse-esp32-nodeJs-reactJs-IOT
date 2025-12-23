@@ -138,7 +138,7 @@ function Basic() {
                 Don&apos;t have an account?{" "}
                 <MDTypography
                   component={Link}
-                  to="/authentication/sign-up"
+                  to="/iot-authentication/sign-up"
                   variant="button"
                   color="info"
                   fontWeight="medium"

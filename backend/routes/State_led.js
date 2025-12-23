@@ -25,4 +25,16 @@ router.get("/latest", async (req, res) => {
   }
 });
 
+router.get("/desc", async (req, res) => {
+  try {
+    const sensorData = await State_led.findAll({
+      order: [["id_led", "DESC"]],
+    });
+
+    res.json(sensorData);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 module.exports = router;

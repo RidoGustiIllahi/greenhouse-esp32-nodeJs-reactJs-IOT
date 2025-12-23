@@ -115,4 +115,17 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.get("/desc", async (req, res) => {
+  try {
+    const sensorData = await Sensor_dht.findAll({
+      order: [["id_dht", "DESC"]],
+    });
+
+    res.json(sensorData);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+
 module.exports = router;

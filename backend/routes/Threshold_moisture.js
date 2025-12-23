@@ -25,4 +25,15 @@ router.get("/latest", async (req, res) => {
   }
 });
 
+router.get("/desc", async (req, res) => {
+  try {
+    const sensorData = await Threshold_moisture.findAll({
+      order: [["id_moisture", "DESC"]],
+    });
+
+    res.json(sensorData);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
 module.exports = router;

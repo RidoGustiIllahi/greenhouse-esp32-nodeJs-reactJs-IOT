@@ -109,4 +109,16 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.get("/desc", async (req, res) => {
+  try {
+    const sensorData = await Sensor_soil.findAll({
+      order: [["id_soil", "DESC"]],
+    });
+
+    res.json(sensorData);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 module.exports = router;

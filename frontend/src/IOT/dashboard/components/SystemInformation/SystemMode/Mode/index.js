@@ -16,7 +16,7 @@ function StateSystem() {
     const newState = mode === "auto" ? "manual" : "auto";
 
     try {
-      await axios.post("http://localhost:3001/system-type", {
+      await axios.post("http://10.110.88.58:3001/system-type", {
         state: newState,
         changedBy: user.id_user,
       });

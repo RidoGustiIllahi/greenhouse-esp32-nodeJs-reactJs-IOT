@@ -1,6 +1,6 @@
 import axios from "axios";
 
 export const fetchDevices = async () => {
-  const res = await axios.get("http://localhost:3001/user");
+  const res = await axios.get("http://10.110.88.58:3001/user");
   return res.data;
 };

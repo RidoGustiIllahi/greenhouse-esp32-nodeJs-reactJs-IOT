@@ -27,7 +27,7 @@ function StatePump() {
     const newState = state === "ON" ? "OFF" : "ON";
 
     try {
-      await axios.post("http://localhost:3001/state-pompa", {
+      await axios.post("http://10.110.88.58:3001/state-pompa", {
         state: newState.toLowerCase(),
         changedBy: user.id_user,
       });
@@ -40,7 +40,7 @@ function StatePump() {
 
   const handleUpdateThreshold = async () => {
     try {
-      await axios.post("http://localhost:3001/threshold-moisture", {
+      await axios.post("http://10.110.88.58:3001/threshold-moisture", {
         value: Number(newThreshold),
         changedBy: user.id_user,
       });

@@ -16,7 +16,7 @@ export default function moistChart() {
 
   const fetchSoilData = async () => {
     try {
-      const res = await axios.get(`http://localhost:3001/sensor-Soil/latest`);
+      const res = await axios.get(`http://10.110.88.58:3001/sensor-Soil/latest`);
 
       const labels = res.data.map((d) => d.createdAt.substring(11, 16));
 
@@ -38,7 +38,7 @@ export default function moistChart() {
 
   const fetchCurrentSoilData = async () => {
     try {
-      const res = await axios.get("http://localhost:3001/sensor-soil/now");
+      const res = await axios.get("http://10.110.88.58:3001/sensor-soil/now");
       const [latest] = res.data;
       if (latest) {
         setCurrentMoist(latest.moisture);

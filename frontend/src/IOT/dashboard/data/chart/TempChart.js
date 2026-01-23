@@ -26,7 +26,7 @@ export default function tempChart() {
 
   const fetchDhtData = async () => {
     try {
-      const res = await axios.get(`http://localhost:3001/sensor-dht/latest`);
+      const res = await axios.get(`http://10.110.88.58:3001/sensor-dht/latest`);
 
       const labels = res.data.map((d) => d.createdAt.substring(11, 16));
 
@@ -57,7 +57,7 @@ export default function tempChart() {
 
   const fetchCurrentDhtData = async () => {
     try {
-      const res = await axios.get("http://localhost:3001/sensor-dht/now");
+      const res = await axios.get("http://10.110.88.58:3001/sensor-dht/now");
       const [latest] = res.data;
       if (latest) {
         setCurrentTemp(latest.temperature);

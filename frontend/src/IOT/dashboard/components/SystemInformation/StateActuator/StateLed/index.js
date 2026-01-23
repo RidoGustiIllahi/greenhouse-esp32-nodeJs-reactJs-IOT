@@ -26,7 +26,7 @@ function StateLed() {
     const newState = state === "ON" ? "OFF" : "ON";
 
     try {
-      await axios.post("http://localhost:3001/state-led", {
+      await axios.post("http://10.110.88.58:3001/state-led", {
         state: newState.toLowerCase(),
         changedBy: user.id_user,
       });
@@ -39,7 +39,7 @@ function StateLed() {
 
   const handleUpdateThreshold = async () => {
     try {
-      await axios.post("http://localhost:3001/threshold-lux", {
+      await axios.post("http://10.110.88.58:3001/threshold-lux", {
         value: Number(newThreshold),
         changedBy: user.id_user,
       });

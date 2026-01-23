@@ -17,7 +17,7 @@ export default function luxChart() {
 
   const fetchLdrData = async () => {
     try {
-      const res = await axios.get(`http://localhost:3001/sensor-ldr/latest`);
+      const res = await axios.get(`http://10.110.88.58:3001/sensor-ldr/latest`);
 
       const labels = res.data.map((d) => d.createdAt.substring(11, 16));
 
@@ -39,7 +39,7 @@ export default function luxChart() {
 
   const fetchCurrentLdrData = async () => {
     try {
-      const res = await axios.get("http://localhost:3001/sensor-ldr/now");
+      const res = await axios.get("http://10.110.88.58:3001/sensor-ldr/now");
       const [latest] = res.data;
       if (latest) {
         setCurrentLux(latest.lux);

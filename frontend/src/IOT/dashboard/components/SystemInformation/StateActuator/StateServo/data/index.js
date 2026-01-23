@@ -10,7 +10,7 @@ export default function stateServo() {
   const fetchData = async () => {
     try {
       // === SERVO STATE ===
-      const servoRes = await axios.get("http://localhost:3001/state-servo/latest");
+      const servoRes = await axios.get("http://10.110.88.58:3001/state-servo/latest");
 
       if (servoRes.data?.length > 0) {
         const servo = servoRes.data[0];
@@ -21,7 +21,7 @@ export default function stateServo() {
       }
 
       // === THRESHOLD TEMPERATURE ===
-      const thresholdRes = await axios.get("http://localhost:3001/threshold-temperature/latest");
+      const thresholdRes = await axios.get("http://10.110.88.58:3001/threshold-temperature/latest");
 
       if (thresholdRes.data?.length > 0) {
         setThreshold(Number(thresholdRes.data[0].value));

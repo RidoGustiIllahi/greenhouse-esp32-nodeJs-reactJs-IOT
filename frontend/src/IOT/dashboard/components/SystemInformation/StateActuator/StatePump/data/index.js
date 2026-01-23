@@ -10,7 +10,7 @@ export default function statePump() {
   const fetchData = async () => {
     try {
       // === STATE POMPA ===
-      const pumpRes = await axios.get("http://localhost:3001/state-pompa/latest");
+      const pumpRes = await axios.get("http://10.110.88.58:3001/state-pompa/latest");
 
       if (pumpRes.data?.length > 0) {
         const pump = pumpRes.data[0];
@@ -21,7 +21,7 @@ export default function statePump() {
       }
 
       // === THRESHOLD MOISTURE ===
-      const thresholdRes = await axios.get("http://localhost:3001/threshold-moisture/latest");
+      const thresholdRes = await axios.get("http://10.110.88.58:3001/threshold-moisture/latest");
 
       if (thresholdRes.data?.length > 0) {
         setThreshold(Number(thresholdRes.data[0].value));

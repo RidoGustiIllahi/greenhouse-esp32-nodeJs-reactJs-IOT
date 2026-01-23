@@ -98,7 +98,6 @@ router.post("/", async (req, res) => {
       });
     }
 
-    
     res.json({
       message: "Sensor data added (auto mode, servo unchanged)",
       systemMode,

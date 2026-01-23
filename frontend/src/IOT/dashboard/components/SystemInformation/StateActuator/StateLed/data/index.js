@@ -10,7 +10,7 @@ export default function stateLed() {
   const fetchData = async () => {
     try {
       // === STATE LED ===
-      const ledRes = await axios.get("http://localhost:3001/state-led/latest");
+      const ledRes = await axios.get("http://10.110.88.58:3001/state-led/latest");
 
       if (ledRes.data?.length > 0) {
         const led = ledRes.data[0];
@@ -21,7 +21,7 @@ export default function stateLed() {
       }
 
       // === THRESHOLD LUX ===
-      const thresholdRes = await axios.get("http://localhost:3001/threshold-lux/latest");
+      const thresholdRes = await axios.get("http://10.110.88.58:3001/threshold-lux/latest");
 
       if (thresholdRes.data?.length > 0) {
         setThreshold(Number(thresholdRes.data[0].value));

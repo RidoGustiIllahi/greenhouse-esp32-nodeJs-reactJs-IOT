@@ -20,7 +20,7 @@ export default function dataSystemMode() {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get("http://localhost:3001/system-type/latest");
+      const res = await axios.get("http://10.110.88.58:3001/system-type/latest");
 
       if (res.data?.length > 0) {
         const system = res.data[0];

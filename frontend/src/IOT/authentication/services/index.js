@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:3001/user";
+const API_URL = "http://10.110.88.58:3001/user";
 
 export const login = async (username, password) => {
   const res = await axios.get(API_URL);

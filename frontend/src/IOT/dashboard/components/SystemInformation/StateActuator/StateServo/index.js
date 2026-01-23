@@ -30,7 +30,7 @@ function StateServo() {
     const newState = state === "ON" ? "OFF" : "ON";
 
     try {
-      await axios.post("http://localhost:3001/state-servo", {
+      await axios.post("http://10.110.88.58:3001/state-servo", {
         state: newState.toLowerCase(),
         changedBy: user.id_user,
       });
@@ -43,7 +43,7 @@ function StateServo() {
 
   const handleUpdateThreshold = async () => {
     try {
-      await axios.post("http://localhost:3001/threshold-temperature", {
+      await axios.post("http://10.110.88.58:3001/threshold-temperature", {
         value: Number(newThreshold),
         changedBy: user.id_user,
       });
